@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.5; ranksep=0.9;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Producto [fillcolor="#DEEAF6", label="{«abstract»\nProducto|- codigo: String\l- nombre: String\l- precioBase: double\l- stock: int\l+ IVA_GENERAL: double = 0.16\l|+ getCategoria(): String «abstract»\l+ calcularPrecioFinal(): double «abstract»\l+ calcularCostoAlmacenamiento(): double «abstract»\l+ obtenerDetalles(): String «abstract»\l+ agregarStock(cantidad: int)\l+ retirarStock(cantidad: int)\l+ calcularValorInventario(): double\l+ toString(): String\l}"];
+
+  Electronico [fillcolor="#E2F0D9", label="{Electronico|- marca: String\l- mesesGarantia: int\l|+ getCategoria(): String\l+ calcularPrecioFinal(): double\l+ calcularCostoAlmacenamiento(): double\l+ obtenerDetalles(): String\l+ getMesesGarantia(): int\l}"];
+
+  Alimento [fillcolor="#E2F0D9", label="{Alimento|- fechaCaducidad: LocalDate\l- requiereRefrigeracion: boolean\l|+ getCategoria(): String\l+ calcularPrecioFinal(): double\l+ calcularCostoAlmacenamiento(): double\l+ obtenerDetalles(): String\l+ getFechaCaducidad(): LocalDate\l+ estaCaducado(): boolean\l+ diasParaCaducar(): long\l}"];
+
+  Ropa [fillcolor="#E2F0D9", label="{Ropa|- talla: String\l- temporada: String\l- enLiquidacion: boolean\l|+ getCategoria(): String\l+ calcularPrecioFinal(): double\l+ calcularCostoAlmacenamiento(): double\l+ obtenerDetalles(): String\l+ setEnLiquidacion(boolean)\l}"];
+
+  Garantizable [fillcolor="#FFF2CC", label="{«interface»\nGarantizable| |+ getMesesGarantia(): int\l+ tieneGarantia(): boolean «default»\l}"];
+
+  Perecedero [fillcolor="#FFF2CC", label="{«interface»\nPerecedero| |+ getFechaCaducidad(): LocalDate\l+ estaCaducado(): boolean\l+ diasParaCaducar(): long\l}"];
+
+  Inventario [fillcolor="#FCE4D6", label="{Inventario|- productos: Map\<String, Producto\>\l|+ agregarProducto(p: Producto)\l+ buscarPorCodigo(codigo): Optional\<Producto\>\l+ calcularValorTotal(): double\l+ calcularCostoAlmacenamientoTotal(): double\l+ valorPorCategoria(): Map\l+ obtenerPerecederos(): List\<Perecedero\>\l+ obtenerConGarantia(): List\<Producto\>\l+ vender(codigo, cantidad): double\l+ generarReporte(): String\l}"];
+
+  Excepcion [fillcolor="#EDEDED", label="{StockInsuficienteException|- disponible: int\l- solicitado: int\l}"];
+
+  Electronico -> Producto [arrowhead=empty, label=" extends"];
+  Alimento -> Producto [arrowhead=empty, label=" extends"];
+  Ropa -> Producto [arrowhead=empty, label=" extends"];
+  Electronico -> Garantizable [arrowhead=empty, style=dashed, label=" implements"];
+  Alimento -> Perecedero [arrowhead=empty, style=dashed, label=" implements"];
+  Inventario -> Producto [dir=both, arrowhead=open, arrowtail=odiamond, label=" 0..*  "];
+  Producto -> Excepcion [style=dashed, arrowhead=open, label=" «throws»"];
+}
